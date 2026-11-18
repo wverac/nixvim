@@ -408,8 +408,8 @@
         }
         {
           __unkeyed-1 = "<Leader>c";
-          group = "Copilot";
-          icon = "";
+          group = "Code";
+          icon = "";
         }
 
         {

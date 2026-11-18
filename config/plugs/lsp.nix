@@ -296,16 +296,15 @@
     enable = true;
     lintersByFt = {
       text = ["vale"];
-      json = ["jsonlint"];
-      markdown = ["prettier"];
+      json = ["json_tool"];
+      markdown = ["markdownlint-cli2"];
       #ruby = ["rubyfmt"];
       dockerfile = ["hadolint"];
-      terraform = ["tofu_fmt"];
-      tf = ["tofu_fmt"];
+      terraform = ["tofu"];
+      tf = ["tofu"];
       bash = ["shellcheck"];
-      yaml = ["yamlfmt"];
-      nix = ["alejandra"];
-      go = ["golangci-lint"];
+      nix = ["deadnix"];
+      go = ["golangcilint"];
       python = ["flake8"];
       haskell = ["hlint"];
       lua = ["selene"];
@@ -316,63 +315,6 @@
       };
     };
   };
-  plugins.copilot-chat = {
-    enable = false;
-  };
-
-  plugins.copilot-cmp = {
-    enable = false;
-  };
-  plugins.copilot-lua = {
-    enable = false;
-    settings = {
-      suggestion = {
-        enabled = false;
-      };
-      panel = {
-        enabled = false;
-      };
-    };
-  };
-  # extraConfigLua = ''
-  #   require("copilot").setup({
-  #     suggestion = { enabled = false },
-  #     panel = { enabled = false },
-  #   })
-  # '';
-  keymaps = [
-    {
-      key = "<leader>ct";
-      action = "<CMD>CopilotChatToggle<CR>";
-      options.desc = "Toggle Copilot Chat Window";
-    }
-    {
-      key = "<leader>cs";
-      action = "<CMD>CopilotChatStop<CR>";
-      options.desc = "Stop current Copilot output";
-    }
-    {
-      key = "<leader>cr";
-      action = "<CMD>CopilotChatReview<CR>";
-      options.desc = "Review the selected code";
-    }
-    {
-      key = "<leader>ce";
-      action = "<CMD>CopilotChatExplain<CR>";
-      options.desc = "Give an explanation for the selected code";
-    }
-    {
-      key = "<leader>cd";
-      action = "<CMD>CopilotChatDocs<CR>";
-      options.desc = "Add documentation for the selection";
-    }
-    {
-      key = "<leader>cp";
-      action = "<CMD>CopilotChatTests<CR>";
-      options.desc = "Add tests for my code";
-    }
-  ];
-
   plugins.markdown-preview = {
     enable = true;
     settings.theme = "dark";

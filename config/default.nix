@@ -54,6 +54,15 @@
     hadolint
     #rubyfmt
     shfmt
+    # Required by nvim-lint
+    selene
+    vale
+    deadnix
+    hlint
+    golangci-lint
+    go
+    markdownlint-cli2
+    python3
   ];
 
   # Linux-specific packages
